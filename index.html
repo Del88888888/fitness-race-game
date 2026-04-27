@@ -2,22 +2,30 @@
 <html>
 <head>
   <title>Park Fitness Challenge</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
       text-align: center;
       padding: 30px;
+      font-size: 22px;
     }
+
+    h1 { font-size: 36px; }
+    h2 { font-size: 30px; }
+
+    button {
+      font-size: 22px;
+      padding: 14px 24px;
+    }
+
+    input {
+      font-size: 22px;
+      padding: 12px;
+    }
+
     .hidden {
       display: none;
-    }
-    button {
-      font-size: 18px;
-      padding: 10px 20px;
-    }
-    input {
-      font-size: 18px;
-      padding: 8px;
     }
   </style>
 </head>
@@ -26,6 +34,7 @@
 
 <h1>🏃 Park Fitness Challenge</h1>
 
+<!-- QUESTION GATE -->
 <div id="questionGate">
   <h2>🔥 Before You Start</h2>
   <p><strong>Question:</strong> Best workout group?</p>
@@ -34,28 +43,73 @@
   <button onclick="checkAnswer()">Submit</button>
 </div>
 
+<!-- START LAP -->
 <div id="startLap" class="hidden">
   <h2>✅ START</h2>
   <p>Run 1 full lap around the park.</p>
-  <p>When finished, return to the trainer to collect your first PIN.</p>
+  <p>When finished, return to the trainer to collect your Stage 1 PIN.</p>
+</div>
+
+<!-- STAGE 1 PIN -->
+<div id="stage1Pin" class="hidden">
+  <h2>🔐 Stage 1</h2>
+  <p>Enter your PIN to unlock your challenge.</p>
+  <input type="number" id="stage1PinInput" placeholder="4‑digit PIN">
+  <br><br>
+  <button onclick="unlockStage1()">Unlock</button>
+</div>
+
+<!-- STAGE 1 -->
+<div id="stage1" class="hidden">
+  <h2>🔥 Stage 1 Challenge</h2>
+  <p id="stage1Exercise" style="font-size:28px;font-weight:bold;"></p>
+  <p>Complete this challenge, then return to the trainer for Stage 2 PIN.</p>
+</div>
+
+<!-- STAGE 2 PIN -->
+<div id="stage2Pin" class="hidden">
+  <h2>🔐 Stage 2</h2>
+  <input type="number" id="stage2PinInput" placeholder="4‑digit PIN">
+  <br><br>
+  <button onclick="unlockStage2()">Unlock</button>
+</div>
+
+<!-- STAGE 2 -->
+<div id="stage2" class="hidden">
+  <h2>🔥 Stage 2 Challenge</h2>
+  <p id="stage2Exercise" style="font-size:28px;font-weight:bold;"></p>
+  <p>Complete this challenge, then return to the trainer for Stage 3 PIN.</p>
+</div>
+
+<!-- STAGE 3 PIN -->
+<div id="stage3Pin" class="hidden">
+  <h2>🔐 Stage 3</h2>
+  <input type="number" id="stage3PinInput" placeholder="4‑digit PIN">
+  <br><br>
+  <button onclick="unlockStage3()">Unlock</button>
+</div>
+
+<!-- STAGE 3 -->
+<div id="stage3" class="hidden">
+  <h2>🔥 Stage 3 Challenge</h2>
+  <p id="stage3Exercise" style="font-size:28px;font-weight:bold;"></p>
+  <p>Complete this challenge, then return to the trainer for Final PIN.</p>
+</div>
+
+<!-- STAGE 4 PIN -->
+<div id="stage4Pin" class="hidden">
+  <h2>🔐 Final Stage</h2>
+  <input type="number" id="stage4PinInput" placeholder="4‑digit PIN">
+  <br><br>
+  <button onclick="unlockStage4()">Unlock</button>
+</div>
+
+<!-- FINAL LAP -->
+<div id="finalStage" class="hidden">
+  <h2>🏁 FINAL CHALLENGE</h2>
+  <p style="font-size:28px;font-weight:bold;">Run 1 final lap around the park.</p>
+  <p>First team back to the trainer WINS!</p>
 </div>
 
 <script>
   function checkAnswer() {
-    const answer = document
-      .getElementById("answerInput")
-      .value
-      .trim()
-      .toLowerCase();
-
-    if (answer === "fitfam") {
-      document.getElementById("questionGate").classList.add("hidden");
-      document.getElementById("startLap").classList.remove("hidden");
-    } else {
-      alert("Incorrect. Try again.");
-    }
-  }
-</script>
-
-</body>
-</html>
