@@ -47,7 +47,7 @@
 <div id="startLap" class="hidden">
   <h2>✅ START</h2>
   <p>Run 1 full lap around the park.</p>
-  <p>When finished, return to the trainer to collect your Stage 1 PIN.</p>
+  <p>Return to the trainer to collect your Stage 1 PIN.</p>
 </div>
 
 <!-- STAGE 1 PIN -->
@@ -58,11 +58,9 @@
   <button onclick="unlockStage1()">Unlock</button>
 </div>
 
-<!-- STAGE 1 -->
 <div id="stage1" class="hidden">
   <h2>🔥 Stage 1 Challenge</h2>
   <p id="stage1Exercise" style="font-size:28px;font-weight:bold;"></p>
-  <p>Return to the trainer when done.</p>
 </div>
 
 <!-- STAGE 2 PIN -->
@@ -73,7 +71,6 @@
   <button onclick="unlockStage2()">Unlock</button>
 </div>
 
-<!-- STAGE 2 -->
 <div id="stage2" class="hidden">
   <h2>🔥 Stage 2 Challenge</h2>
   <p id="stage2Exercise" style="font-size:28px;font-weight:bold;"></p>
@@ -87,7 +84,6 @@
   <button onclick="unlockStage3()">Unlock</button>
 </div>
 
-<!-- STAGE 3 -->
 <div id="stage3" class="hidden">
   <h2>🔥 Stage 3 Challenge</h2>
   <p id="stage3Exercise" style="font-size:28px;font-weight:bold;"></p>
@@ -101,66 +97,69 @@
   <button onclick="unlockStage4()">Unlock</button>
 </div>
 
-<!-- FINAL LAP -->
 <div id="finalStage" class="hidden">
   <h2>🏁 FINAL CHALLENGE</h2>
   <p style="font-size:28px;font-weight:bold;">Run 1 final lap around the park.</p>
-  <p>First team back wins!</p>
 </div>
 
 <script>
-  const exercises = [
+  // ALL EXERCISES (only once per team)
+  const allExercises = [
     "Run to the middle marker, complete 20 burpees EACH, then run back.",
     "Run to the middle marker, complete 30 push-ups EACH, then run back.",
     "Wheelbarrow to the middle marker, swap roles, wheelbarrow back. Odd person bear crawls."
   ];
 
-  function getRandomExercise() {
-    return exercises[Math.floor(Math.random() * exercises.length)];
+  // COPY of exercises that shrinks as we go
+  let remainingExercises = [...allExercises];
+
+  function getUniqueExercise() {
+    const index = Math.floor(Math.random() * remainingExercises.length);
+    return remainingExercises.splice(index, 1)[0];
   }
 
   function checkAnswer() {
     const answer = document.getElementById("answerInput").value.trim().toLowerCase();
     if (answer === "fitfam") {
-      document.getElementById("questionGate").classList.add("hidden");
-      document.getElementById("startLap").classList.remove("hidden");
-      document.getElementById("stage1Pin").classList.remove("hidden");
+      questionGate.classList.add("hidden");
+      startLap.classList.remove("hidden");
+      stage1Pin.classList.remove("hidden");
     } else {
       alert("Incorrect. Try again.");
     }
   }
 
   function unlockStage1() {
-    if (document.getElementById("stage1PinInput").value === "1357") {
-      document.getElementById("stage1Pin").classList.add("hidden");
-      document.getElementById("stage1").classList.remove("hidden");
-      document.getElementById("stage1Exercise").innerText = getRandomExercise();
-      document.getElementById("stage2Pin").classList.remove("hidden");
+    if (stage1PinInput.value === "1357") {
+      stage1Pin.classList.add("hidden");
+      stage1.classList.remove("hidden");
+      stage1Exercise.innerText = getUniqueExercise();
+      stage2Pin.classList.remove("hidden");
     } else alert("Wrong PIN");
   }
 
   function unlockStage2() {
-    if (document.getElementById("stage2PinInput").value === "2468") {
-      document.getElementById("stage2Pin").classList.add("hidden");
-      document.getElementById("stage2").classList.remove("hidden");
-      document.getElementById("stage2Exercise").innerText = getRandomExercise();
-      document.getElementById("stage3Pin").classList.remove("hidden");
+    if (stage2PinInput.value === "2468") {
+      stage2Pin.classList.add("hidden");
+      stage2.classList.remove("hidden");
+      stage2Exercise.innerText = getUniqueExercise();
+      stage3Pin.classList.remove("hidden");
     } else alert("Wrong PIN");
   }
 
   function unlockStage3() {
-    if (document.getElementById("stage3PinInput").value === "3824") {
-      document.getElementById("stage3Pin").classList.add("hidden");
-      document.getElementById("stage3").classList.remove("hidden");
-      document.getElementById("stage3Exercise").innerText = getRandomExercise();
-      document.getElementById("stage4Pin").classList.remove("hidden");
+    if (stage3PinInput.value === "3824") {
+      stage3Pin.classList.add("hidden");
+      stage3.classList.remove("hidden");
+      stage3Exercise.innerText = getUniqueExercise();
+      stage4Pin.classList.remove("hidden");
     } else alert("Wrong PIN");
   }
 
   function unlockStage4() {
-    if (document.getElementById("stage4PinInput").value === "4832") {
-      document.getElementById("stage4Pin").classList.add("hidden");
-      document.getElementById("finalStage").classList.remove("hidden");
+    if (stage4PinInput.value === "4832") {
+      stage4Pin.classList.add("hidden");
+      finalStage.classList.remove("hidden");
     } else alert("Wrong PIN");
   }
 </script>
