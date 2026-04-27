@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Park Fitness Challenge</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    .hidden {
+      display: none;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+    }
+    input {
+      font-size: 18px;
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🏃 Park Fitness Challenge</h1>
+
+<div id="questionGate">
+  <h2>🔥 Before You Start</h2>
+  <p><strong>Question:</strong> Best workout group?</p>
+  <input type="text" id="answerInput" placeholder="Your answer">
+  <br><br>
+  <button onclick="checkAnswer()">Submit</button>
+</div>
+
+<div id="startLap" class="hidden">
+  <h2>✅ START</h2>
+  <p>Run 1 full lap around the park.</p>
+  <p>When finished, return to the trainer to collect your first PIN.</p>
+</div>
+
+<script>
+  function checkAnswer() {
+    const answer = document
+      .getElementById("answerInput")
+      .value
+      .trim()
+      .toLowerCase();
+
+    if (answer === "fitfam") {
+      document.getElementById("questionGate").classList.add("hidden");
+      document.getElementById("startLap").classList.remove("hidden");
+    } else {
+      alert("Incorrect. Try again.");
+    }
+  }
+</script>
+
+</body>
+</html>
